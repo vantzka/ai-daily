@@ -2,6 +2,8 @@
 
 纯静态每日早报展示页，托管于 GitHub Pages。
 
+在线地址：https://vantzka.github.io/ai-daily/
+
 ## 目录结构
 
 ```text
