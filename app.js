@@ -926,31 +926,58 @@ function classifyHighlightTag(text) {
 }
 
 function renderHighlightsSection(bodyLines) {
-  const bullets = [];
+  const items = [];
   const other = [];
 
   for (const line of bodyLines) {
-    const t = line.trim();
-    if (!t) continue;
-    if (/^[-*+]\s+/.test(t)) {
-      bullets.push(t.replace(/^[-*+]\s+/, ''));
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+
+    const detailMatch = trimmed.match(/^(?:[-*+]\s+)?详情[：:]\s*(.+)$/);
+    if (detailMatch && items.length > 0) {
+      items[items.length - 1].details.push(detailMatch[1].trim());
+      continue;
+    }
+
+    if (/^[-*+]\s+/.test(trimmed)) {
+      items.push({
+        title: trimmed.replace(/^[-*+]\s+/, ''),
+        details: [],
+      });
     } else {
       other.push(line);
     }
   }
 
-  if (bullets.length === 0) {
+  if (items.length === 0) {
     return `<div class="brief-content">${parseBlocksToHtml(bodyLines)}</div>`;
   }
 
-  const cardsHtml = bullets
+  const chevronSvg = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  const cardsHtml = items
     .map((item) => {
-      const tag = classifyHighlightTag(item);
+      const tag = classifyHighlightTag(item.title);
+      if (item.details.length === 0) {
+        return `
+          <div class="news-item">
+            <span class="news-tag">${escapeHtml(tag)}</span>
+            <div class="news-text">${renderInline(item.title)}</div>
+          </div>`;
+      }
+      const detailHtml = item.details.map((d) => `<p>${renderInline(d)}</p>`).join('');
       return `
-        <div class="news-item">
-          <span class="news-tag">${escapeHtml(tag)}</span>
-          <div class="news-text">${renderInline(item)}</div>
-        </div>`;
+        <details class="news-item is-expandable">
+          <summary class="news-summary">
+            <span class="news-tag">${escapeHtml(tag)}</span>
+            <span class="news-text">${renderInline(item.title)}</span>
+            <span class="news-chevron" aria-hidden="true">${chevronSvg}</span>
+          </summary>
+          <div class="news-detail">
+            <span class="news-detail-label">详情</span>
+            <div class="news-detail-body">${detailHtml}</div>
+          </div>
+        </details>`;
     })
     .join('');
 
