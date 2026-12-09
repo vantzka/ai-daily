@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Daily 每日晨间早报：汇集A股收盘、今日看点、城市天气与宏观动态，每日自动归档。">
+  <meta name="description" content="AI Daily 财经晨间简报：汇集A股收盘、情绪温度、资金流向、市场底信号与宏观动态。">
   <meta name="theme-color" content="#FAF8F4">
-  <meta property="og:title" content="AI Daily · 每日早报">
-  <meta property="og:description" content="每日晨间简报：A股收盘、今日看点、天气与宏观观察。">
+  <meta property="og:title" content="AI Daily · 财经晨间简报">
+  <meta property="og:description" content="新闻编辑室风格的每日财经与科技早报，覆盖收盘、资金流、情绪与宏观要点。">
   <meta property="og:type" content="website">
-  <title>AI Daily · 每日早报</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181B'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h15' stroke='%23FAF8F4' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='16' r='2.2' fill='%23B43424'/%3E%3C/svg%3E">
+  <title>AI Daily · 财经晨间简报</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23141416'/%3E%3Crect x='6' y='8' width='12' height='3' rx='1' fill='%23FAF8F4'/%3E%3Crect x='6' y='14' width='20' height='2.5' rx='1' fill='%23FAF8F4' opacity='0.85'/%3E%3Crect x='6' y='20' width='15' height='2.5' rx='1' fill='%23FAF8F4' opacity='0.7'/%3E%3Crect x='21' y='7' width='5' height='5' rx='1.5' fill='%23C43B2B'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script>
     (function () {
@@ -29,30 +29,35 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#/" aria-label="AI Daily 首页">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.75"/>
-            <path d="M6.5 8h11M6.5 12h7.5M6.5 16h9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-            <circle cx="17" cy="12" r="1.5" fill="var(--accent)"/>
-          </svg>
-        </span>
-        <span class="brand-text">
+      <div class="header-brand-group">
+        <a class="brand" href="#/" aria-label="AI Daily 首页">
+          <span class="brand-square" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect width="26" height="26" rx="4" fill="currentColor"/>
+              <rect x="5" y="6" width="9" height="2.4" rx="0.8" fill="var(--bg)"/>
+              <rect x="5" y="11.5" width="16" height="2" rx="0.8" fill="var(--bg)" fill-opacity="0.85"/>
+              <rect x="5" y="17" width="11" height="2" rx="0.8" fill="var(--bg)" fill-opacity="0.7"/>
+              <rect x="16.5" y="5.5" width="4.5" height="4.5" rx="1" fill="var(--accent)"/>
+            </svg>
+          </span>
           <span class="brand-name">AI Daily</span>
-          <span class="brand-sub">每日早报</span>
-        </span>
-      </a>
+        </a>
+        <div class="header-issue-meta" id="header-issue-meta" hidden>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span class="header-issue-no" id="header-issue-no">NO.001</span>
+          <span class="header-issue-date" id="header-issue-date"></span>
+        </div>
+      </div>
 
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" id="nav-latest" href="#/">今日早报</a>
+        <a class="nav-link" id="nav-latest" href="#/">今日</a>
         <a class="nav-link" id="nav-archive" href="#/archive">
-          往期归档
-          <span class="nav-count" id="archive-count" aria-label="总期数">—</span>
+          归档
+          <span class="nav-count" id="archive-count" aria-label="总期数"></span>
         </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换日间或夜间阅读模式" title="切换阅读主题">
           <span class="theme-icon-sun" aria-hidden="true">☀</span>
           <span class="theme-icon-moon" aria-hidden="true">☾</span>
-          <span class="theme-label" id="theme-label">夜间</span>
         </button>
       </nav>
     </div>
@@ -60,48 +65,59 @@
 
   <main id="main-content" class="site-main" tabindex="-1">
     <div class="wrap">
-      <!-- 状态提示（加载中 / 错误） -->
-      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+      <!-- 仅在请求错误时展示提示，首屏不闪烁加载文 -->
+      <div id="status-banner" class="status-banner is-error" role="alert" hidden></div>
 
       <!-- 单期早报阅读视图 -->
       <article id="issue-view" class="issue-view" hidden>
+        <!-- 顶部标题 + 期数条 -->
         <header class="masthead" data-enter>
-          <div class="masthead-meta">
-            <div class="issue-badges">
-              <span class="badge-issue" id="issue-number">ISSUE —</span>
-              <span class="issue-date" id="issue-date">————</span>
-              <span class="badge-latest" id="latest-tag" hidden>最新一期</span>
+          <div class="masthead-bar">
+            <div class="masthead-kicker">
+              <span class="badge-issue" id="issue-number">NO.001</span>
+              <span class="issue-date" id="issue-date"></span>
+              <span class="badge-latest" id="latest-tag" hidden>最新</span>
             </div>
-            <div class="issue-switcher" aria-label="期数切换">
-              <button class="btn-ghost" id="btn-prev-issue" type="button" disabled>
-                <span aria-hidden="true">←</span> 上一期
-              </button>
-              <button class="btn-ghost" id="btn-next-issue" type="button" disabled>
-                下一期 <span aria-hidden="true">→</span>
-              </button>
+            <div class="issue-switcher" id="issue-switcher" aria-label="期数切换" hidden>
+              <button class="btn-switch" id="btn-prev-issue" type="button">← 上一期</button>
+              <button class="btn-switch" id="btn-next-issue" type="button">下一期 →</button>
             </div>
           </div>
 
-          <h1 class="masthead-title" id="issue-title">正在加载早报…</h1>
+          <h1 class="masthead-title" id="issue-title"></h1>
+
+          <!-- 今日最值得看的一条（整页第一眼核心焦点） -->
+          <section class="top-story" id="top-story" aria-label="今日最值得看的一条" hidden>
+            <div class="top-story-label">
+              <span class="top-story-dot" aria-hidden="true"></span>
+              <span>今日最值得看的一条</span>
+              <span class="top-story-tag" id="top-story-tag" hidden></span>
+            </div>
+            <p class="top-story-text" id="top-story-text"></p>
+          </section>
+
           <div class="masthead-lead" id="issue-lead" hidden></div>
 
+          <!-- 栏目快速跳转芯片 -->
           <nav class="section-jumps" id="section-jumps" aria-label="本期栏目导航" hidden></nav>
         </header>
 
+        <!-- 正文结构化栏目区 -->
         <div class="brief-body" id="brief-body"></div>
 
-        <nav class="issue-footer-nav" aria-label="底部期数导航">
-          <button class="card-nav" id="footer-prev" type="button" disabled>
+        <!-- 底部期数切换（仅一期时自动收敛为纯归档入口） -->
+        <nav class="issue-footer-nav" id="issue-footer-nav" aria-label="底部期数导航">
+          <button class="card-nav" id="footer-prev" type="button" hidden>
             <span class="card-nav-label">← 上一期</span>
-            <span class="card-nav-title" id="footer-prev-title">已是最早一期</span>
+            <span class="card-nav-title" id="footer-prev-title"></span>
           </button>
-          <a class="card-nav card-nav-center" href="#/archive">
-            <span class="card-nav-label">归档目录</span>
-            <span class="card-nav-title">查看全部往期早报</span>
+          <a class="card-nav card-nav-archive" id="footer-archive" href="#/archive">
+            <span class="card-nav-label">全部期数</span>
+            <span class="card-nav-title">浏览往期早报归档 →</span>
           </a>
-          <button class="card-nav card-nav-right" id="footer-next" type="button" disabled>
+          <button class="card-nav card-nav-right" id="footer-next" type="button" hidden>
             <span class="card-nav-label">下一期 →</span>
-            <span class="card-nav-title" id="footer-next-title">已是最新一期</span>
+            <span class="card-nav-title" id="footer-next-title"></span>
           </button>
         </nav>
       </article>
@@ -122,7 +138,7 @@
               id="archive-search"
               class="archive-search"
               type="search"
-              placeholder="搜索日期（如 2026-12）、标题或关键词…"
+              placeholder="搜索日期、标题或栏目关键词…"
               autocomplete="off"
             >
           </div>
@@ -136,14 +152,13 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-left">
-        <span class="footer-brand">AI Daily</span>
+        <span class="footer-brand">AI Daily 晨间编辑室</span>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <span class="footer-desc">内容由 <code>briefs/YYYY-MM-DD.md</code> 驱动，每日自动归档更新。</span>
+        <span class="footer-desc">每日晨间梳理市场收盘、资金流向与宏观前瞻，内容仅供参考，不构成投资建议。</span>
       </div>
       <div class="footer-right">
         <a class="footer-link" href="#/">今日早报</a>
         <a class="footer-link" href="#/archive">往期归档</a>
-        <a class="footer-link" href="https://github.com/vantzka/ai-daily" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
       </div>
     </div>
   </footer>
