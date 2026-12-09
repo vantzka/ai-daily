@@ -3,7 +3,7 @@
 > 调研任务：验证早报计划新增的三个栏目是否有稳定数据源。
 
 - **负责人**：豆包
-- **状态**：待确认（调研结论已写入本地，待用户确认后提交推送；推送前会再次 fetch 并确认无并发提交）
+- **状态**：已完成
 - **目标与验收标准**：
   1. **板块资金流向排行**：验证 akshare `stock_sector_fund_flow_rank`（东方财富板块资金流接口）是否稳定返回当日数据、字段是否为净流入额；评估备选 Tushare `moneyflow`（个股级数据，需汇总到行业）。
   2. **期指基差温度**：验证 Tushare `fut_daily`（期指日线）在 2000 积分下能否调用，或 akshare 新浪期货日线是否覆盖 `IF` / `IC` / `IH`；确认能否算出三个品种相对现货的年化升贴水。
@@ -57,8 +57,17 @@
 - 是否接受“免费源 + 每日本地落库 + 失败兜底”的方案；Tushare 2000/8000 积分是否已具备（需用户在本机用自己的 Token 验证，豆包不接触 Token）。
 - 本结论仅为调研，未改任何业务代码、未提交任何密钥；确认后再由豆包提交推送（推送前会再次 fetch、确认无 index.lock 与远端新提交，避免与 AG 并发）。
 
+### 验收定案（2026-12-09）
+
+- **路线总决定**：免费路线为主，Tushare 只用已有 **2000 积分档**做历史补充和交叉校验，**不买 8000 积分、不升级积分**。
+- **三个待定栏目最终路线**：
+  1. **板块资金流**：使用 akshare 东财排名 `stock_fund_flow_sector_rank_em`，每日落库；Tushare `moneyflow`（2000 积分档）只做历史/校验备选。
+  2. **期指基差**：使用 akshare 新浪主力连续 `futures_main_sina` / 中金所 `futures_daily_cffex` 免费日线 + 按第三周五规则推算到期日；Tushare `fut_daily`（2000 积分档）只做备选。
+  3. **恒指夜期**：使用港交所每日市场报告（含收市后交易时段）做结构化抓取并本地落库，新浪恒指期货一句话快讯做兜底；**不为此买 Tushare**。
+
 - **相关文件或链接**：
   - `tasks/2026-12-09-briefing-columns-verify.md`
   - 候选接口：akshare `stock_fund_flow_sector_rank_em`（旧名 `stock_sector_fund_flow_rank` 待实测）、Tushare `moneyflow`、Tushare `fut_daily`、akshare `futures_main_sina` / 中金所 `futures_daily_cffex`、港交所恒指期货每日报告、新浪恒指期货行情页
 - **备注**：
+  - **新闻端补充**：财联社可做 ETF 资金流解读和每日快讯来源（例如 12 月 7 日汇金重仓 ETF 流入报道，引 Wind 数据），但它是文章不是结构化数据，不做主 feed；恒指夜期财联社没有固定快讯，仍走新浪/港交所。
   - 安全：本仓库为公开仓库，任务单中禁止粘贴 API Key、Token、密码、Cookie 等任何凭据（见《协作约定》第 4 节）。
