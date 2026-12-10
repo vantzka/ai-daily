@@ -1116,23 +1116,36 @@ function renderSectionContent(section) {
    Top Story & Document Parser
    ========================================================= */
 
+function stripEdgeMarkdownMarks(text) {
+  return String(text || '')
+    .trim()
+    .replace(/^(?:\*\*|__|\*|_)+/, '')
+    .replace(/(?:\*\*|__|\*|_)+$/, '')
+    .trim();
+}
+
 function extractTopStory(sections, leadLines) {
   // 1. Explicit "今日最值得看的一条" section
   const topIdx = sections.findIndex((s) => /最值得看|今日焦点|今日头条/.test(s.rawTitle));
   if (topIdx !== -1) {
     const sec = sections[topIdx];
-    const text = sec.lines
-      .map((l) => l.trim().replace(/^[-*+>\s]+/, ''))
-      .filter(Boolean)
-      .join(' ');
+    const text = stripEdgeMarkdownMarks(
+      sec.lines
+        .map((l) => stripEdgeMarkdownMarks(l.trim().replace(/^(?:[-*+]\s+|>\s*)+/, '')))
+        .filter(Boolean)
+        .join(' ')
+    );
     sections.splice(topIdx, 1);
     return { text, tag: '编辑部置顶' };
   }
 
   // 2. Explicit line in leadLines
-  const leadIdx = leadLines.findIndex((l) => /最值得看|今日焦点/.test(l));
+  const leadIdx = leadLines.findIndex((l) => /最值得看|今日焦点|今日头条/.test(l));
   if (leadIdx !== -1) {
-    const text = leadLines[leadIdx].replace(/^.*?(?:最值得看|今日焦点)[：:\s]*/, '').trim();
+    const rawLine = stripEdgeMarkdownMarks(leadLines[leadIdx].replace(/^(?:[-*+]\s+|>\s*)+/, ''));
+    const text = stripEdgeMarkdownMarks(
+      rawLine.replace(/^.*?(?:最值得看(?:的一条)?|今日焦点|今日头条)(?:\*\*|__|\*|_)*[：:\s]*(?:\*\*|__|\*|_|\s)*/, '')
+    );
     leadLines.splice(leadIdx, 1);
     return { text, tag: '编辑部置顶' };
   }
