@@ -1,32 +1,53 @@
 # 2026-12-10 WorkBuddy CLI（codebuddy）冒烟测试
 
-- 测试时间：2026-12-10 12:14（北京时间）
-- 测试结果：**未跑通（本机未找到 `codebuddy` CLI 可执行文件）**
+- 测试时间：2026-12-10 15:01（北京时间）
+- 测试结果：**通过**（`codebuddy` 已全局可用、已登录，只读测试正常返回）
+- 关联任务单：`tasks/2026-12-10-workbuddy-cli-安装.md`（已完成）
+- 说明：12:14 首次测试失败的原因是「本机未安装 CLI」，本次为补装后的复测。
 
-## 1. 版本检查（`codebuddy --version`）
+## 1. 版本与路径
 
-- **版本号**：未获取到（命令不存在）
-- **直接运行报错原话**：
+- **可执行路径**（`where.exe codebuddy`）：
   ```text
-  codebuddy : The term 'codebuddy' is not recognized as the name of a cmdlet, function, script file, or operable program.
-   Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+  C:\Users\Administrator\AppData\Roaming\npm\codebuddy
+  C:\Users\Administrator\AppData\Roaming\npm\codebuddy.cmd
   ```
-- **`where.exe codebuddy` 报错原话**：
+- **版本号**（`codebuddy --version`）：
   ```text
-  INFO: Could not find files for the given pattern(s).
+  2.190.0
+  ```
+- **安装方式**：`npm install -g @tencent-ai/codebuddy-code`，全局前缀 `C:\Users\Administrator\AppData\Roaming\npm`（已在用户 PATH 中），系统 node `D:\CODEX`（v24.17.0）+ npm 11.13.0。
+- **登录态**：交互式登录（Log in via Chinese Site → `copilot.tencent.com/login?platform=CLI`）已完成，未付费、未放开危险权限。
+
+## 2. 只读小测试（`codebuddy -p ...`）
+
+在 `E:\ai-daily` 下执行，未加 `--dangerously-skip-permissions`：
+
+```powershell
+codebuddy -p "列出 ai-daily 仓库 tasks 目录下今天（2026-12-10）的文件名，只列名字，不改任何东西"
+```
+
+- **退出码**：0
+- **耗时**：37.8s
+- **完整输出**：
+  ```text
+  2026-12-10-推广视频.md
+  2026-12-10-workbuddy-smoke-test.md
+  2026-12-10-workbuddy-cli-安装.md
   ```
 
-## 2. 全局目录与安装路径排查（只读）
+结论：`codebuddy` 命令行可正常调用模型、能读取仓库内容并按要求只输出文件名，未产生任何写入。
 
-已逐项排查以下位置，均未找到 `codebuddy` / `codebuddy.cmd` / `codebuddy.exe`：
-1. **npm 全局目录**：`npm prefix -g` 为 `C:\Users\Administrator\AppData\Roaming\npm`；`npm list -g --depth=0` 显示为空（`node_modules` 下仅见 `@anthropic-ai`，无 `codebuddy.cmd` 或 `@tencent-ai/codebuddy-code`）。
-2. **本机 Node 目录与 PATH**：已核对用户级与系统级 `PATH` 及 `D:\CODEX\`（Node v24.17.0），均无 `codebuddy`。
-3. **npx 缓存**：`C:\Users\Administrator\AppData\Local\npm-cache\_npx` 中无 `codebuddy`。
-4. **WorkBuddy 桌面端与数据目录**：
-   - `E:\Program Files\WorkBuddy\` 下有桌面端 `WorkBuddy.exe`，`versions\` 中未找到 `codebuddy` CLI。
-   - `C:\Users\Administrator\.workbuddy\` 下已查 `binaries\node\versions\22.23.4-6`（仅有 `slidep`、`designkit`）、`cli-env`（仅有 `wecom-cli.sh`）、`external-packages`（仅有 `workbuddy-pdf.exe`），均无 `codebuddy` CLI。
+## 3. 与 12:14 首次测试的差异
 
-## 3. 只读小测试（`codebuddy -p ...`）
+| 项 | 12:14 首次测试 | 15:01 复测 |
+| --- | --- | --- |
+| `where.exe codebuddy` | `INFO: Could not find files for the given pattern(s).` | 输出两个路径（见上） |
+| `codebuddy --version` | 命令不存在 | `2.190.0` |
+| `codebuddy -p ...` | 未执行 | 通过，输出 3 个文件名 |
+| 原因 | 只装了桌面端，未安装 CLI | 已全局安装 npm 包并完成登录 |
 
-- **状态**：未执行（因 `codebuddy` 可执行文件在本机不存在）。
-- **原因推测**：本机目前可确认已安装桌面版 WorkBuddy（`E:\Program Files\WorkBuddy\WorkBuddy.exe`），但命令行版 `codebuddy` 尚未安装到当前全局 npm 目录或不在常规路径中（或安装在其他未加入 `PATH` 的自定义目录）。需先确认豆包安装 `codebuddy` 时的实际安装路径或是否成功执行了全局安装，再重跑本冒烟测试。
+## 4. 环境备注
+
+- 桌面端：WorkBuddy 5.12.3，装在 `E:\Program Files\WorkBuddy`；数据目录 `C:\Users\Administrator\.workbuddy` 为 Junction → `E:\WorkBuddyData\.workbuddy`。
+- CLI 与桌面端是两套独立安装，桌面端升级不影响 npm 全局的 `codebuddy`。
