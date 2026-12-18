@@ -1,55 +1,42 @@
-# 任务回执：本地 ComfyUI 安装至 E 盘及 RTX 4070 出图速度与一致性实测
+# 完成回执：本地 ComfyUI（E 盘）安装与 RTX 4070 SDXL/Flux 实测
 
 - **类型**：回执
-- **任务名**：安装本地 ComfyUI 至 E 盘并在 RTX 4070 上实测出图速度与角色一致性
-- **结果（状态）**：已完成（安装、6 组实测、样图目视核验均已完成，0 元成本，未触碰任何付费接口）
-- **是否触发人工拍板红线**：否
+- **任务名**：在 E 盘安装本地 ComfyUI 并以 RTX 4070 实测 SDXL / Flux 出图速度与人物一致性
+- **结果（状态）**：已完成（SDXL 与 Flux 两条路线均完成 1024×1024 真实 API 出图与目视评估；全程 0 元开源免费）
+- **费用消耗**：0 元
 
----
+## 一、安装环境与已就绪模型
+- **安装目录**：`E:\ComfyUI`（ComfyUI `0.49.0`，独立 venv：`E:\ComfyUI\venv`）
+- **运行栈**：Python `3.12.10` / PyTorch `2.11.0+cu128`（CUDA `12.8`） / `NVIDIA GeForce RTX 4070`（12282 MiB）
+- **已下载免费开源模型**（`E:\ComfyUI\models\checkpoints\`）：
+  1. `animagine-xl-3.1.safetensors`：`6,938,325,776 bytes`（~6.46 GiB）
+  2. `flux1-schnell-fp8.safetensors`：`17,236,328,572 bytes`（~16.05 GiB / 17.2 GB）
+- **启动命令（实测完已停服释放显存，随时可拉起）**：
+  `E:\ComfyUI\venv\Scripts\python.exe E:\ComfyUI\main.py --listen 127.0.0.1 --port 8188`
 
-## 一、安装与环境信息
+## 二、RTX 4070（12GB）精确性能实测（1024×1024 API 端到端）
 
-- **安装目录**：`E:\ComfyUI`（独立虚拟环境 `E:\ComfyUI\venv`，未污染系统 Python）
-- **一键启动脚本**：`E:\ComfyUI\start_comfyui.bat`（监听 `http://127.0.0.1:8188`）
-- **软硬件环境**：
-  - GPU：NVIDIA GeForce RTX 4070（12282 MiB 显存，驱动 `610.88`）
-  - Python / PyTorch：`Python 3.12.10` / `torch 2.11.0+cu128`（`cuda: True`）
-  - 实测开源模型：`E:\ComfyUI\models\checkpoints\animagine-xl-3.1.safetensors`（SDXL 2D 动画风格，6.46 GB）
+| 路线 & 模型 | 实测项 | 参数 | 精确耗时 | 峰值显存 | 输出路径 |
+| --- | --- | --- | --- | --- | --- |
+| SDXL (`animagine-xl-3.1`) | 冷启动 txt2img | 1024×1024, 28 steps, DPM++ 2M Karras, CFG 7.0 | 33.73 s | 11,279 MB | `E:\tianliang-assets\comfyui-bench\sdxl_aman_seed1.png` |
+| SDXL (`animagine-xl-3.1`) | 热启动 txt2img（同 seed 换动作） | 同上 | **15.56 s/张** | 11,522 MB | `E:\tianliang-assets\comfyui-bench\sdxl_aman_sameseed_action.png` |
+| SDXL (`animagine-xl-3.1`) | img2img 一致性 | 1024×1024, denoise=0.60, 28 steps | **17.18 s/张** | 11,084 MB | `E:\tianliang-assets\comfyui-bench\sdxl_aman_consistency_2.png` |
+| Flux (`flux1-schnell-fp8`) | 冷启动 txt2img | 1024×1024, 4 steps, Euler Simple, CFG 1.0 | 14.63 s | 11,389 MB | `E:\tianliang-assets\comfyui-bench\flux_aman_1.png` |
+| Flux (`flux1-schnell-fp8`) | 热启动 txt2img（同 seed 换表情） | 同上 | **12.47 s/张** | 11,781 MB | `E:\tianliang-assets\comfyui-bench\flux_aman_2.png` |
 
----
+## 三、人物一致性与画质客观评估
+- **SDXL（Animagine XL 3.1）**：吉卜力低饱和暖调水彩纸感极强；纯 txt2img 同 seed 换动作时脸部较稳但服装有漂移，img2img（denoise=0.60）保脸极稳但动作变化受底图约束；需叠加 IP-Adapter / LoRA 才可锁死多镜严格一致性。
+- **Flux.1 Schnell FP8**：12.47 秒/张极快且 12GB 显存零 OOM；中式宽斜襟结构理解强，同 seed 表情切换人物与服装一致性高；画风偏扁平赛璐璐、水彩手绘韵味略逊于 SDXL，且偶发小细节漏画或伪汉字。
+- **推荐混合管线**：**内置免费 Nano Banana 2 出核心定妆母图与含精准中文签文的关键帧** + **本地 ComfyUI（RTX 4070，0 元无限量、12–16 秒/张）承接批量草图、扩图、背景/分镜重绘与后续 LoRA/ControlNet 控图**。
 
-## 二、RTX 4070 出图速度实测数据（1024×1024，euler_ancestral，CFG 7.0）
-
-| 测试项 | 步数 | Seed | 端到端耗时 | 峰值显存 | 输出样图 |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| 01 冷启动（含首次加载 6.46 GB 权重） | 20 | `424242` | **11.50 s** | 11061 MiB | `E:\ComfyUI\output\bench_4070_01_cold_20steps_00001_.png` |
-| 02 热缓存标准出图 | 20 | `424243` | **6.87 s** | 10967 MiB | `E:\ComfyUI\output\bench_4070_02_warm_20steps_00001_.png` |
-| 03 热缓存高质量出图 | 28 | `424244` | **9.49 s** | 10967 MiB | `E:\ComfyUI\output\bench_4070_03_warm_28steps_00001_.png` |
-| 04 同种子换特写/微笑 | 20 | `424242` | **7.08 s** | 10967 MiB | `E:\ComfyUI\output\bench_4070_04_same_seed_smile_00001_.png` |
-| 05 同种子换全身/秋院 | 20 | `424242` | **7.13 s** | 10967 MiB | `E:\ComfyUI\output\bench_4070_05_same_seed_fullbody_00001_.png` |
-| 06 异种子同提示词 | 20 | `999999` | **6.84 s** | 10967 MiB | `E:\ComfyUI\output\bench_4070_06_diff_seed_same_prompt_00001_.png` |
-
-- **速度结论**：RTX 4070 跑 1024×1024 SDXL 热缓存稳定在 **6.8–7.1 秒/张（20 步）**、**9.5 秒/张（28 步）**，显存占用约 10.7 GB / 12 GB，无 OOM、无掉速，0 元边际成本（约 8–9 张/分钟）。
-
----
-
-## 三、一致性实测结论（经目视核验 01 / 04 / 05 / 06 四图）
-
-1. **画风与色调一致性（高）**：
-   - 跨景别与跨种子均能稳定保持 2D 赛璐璐线条、暖秋枫叶氛围及米黄古风汉服主色系。
-2. **角色发型、服饰细节与小锚点一致性（裸文生图存在明显漂移）**：
-   - **同种子换景别（01 vs 04 特写 vs 05 全身）**：发型在披肩侧绑（01）、枫叶盘发（04）、高马尾（05）间漂移，领口与腰带细节亦不一致。
-   - **异种子同提示词（01 vs 06）**：斜襟结构均有体现，图 06 出现单缕垂发，但「袖口夹小木签（袖签）」等精细小道具锚点在裸 SDXL 文生图中基本漏画。
-3. **生产落地建议**：
-   - 裸文生图（仅靠 Prompt + 固定 Seed）适合快速刷灵感/场景底图，**不足以直接锁定《天凉好个秋》阿满 v3 三锚点（一斜襟、一垂发、一袖签）**。
-   - 推荐组合方案：**免费配额/Seedream 生成高一致性母卡（人物卡 v3）** + **本地 ComfyUI 后续加装 IP-Adapter / ControlNet（或用母卡练轻量角色 LoRA）** 实现 0 元批量稳定扩图。
-
----
-
-- **文件路径**：
-  - 本实测回执：`E:\ai-daily\tasks\receipts\2026-12-18-comfyui-e-drive-benchmark.md`
-  - 实测脚本与原始 JSON：`E:\ComfyUI\bench_4070.py`、`E:\ComfyUI\bench_4070_results.json`
-  - 一键启动脚本：`E:\ComfyUI\start_comfyui.bat`
-  - 实测样图目录：`E:\ComfyUI\output\bench_4070_*.png`（共 6 张）
-- **未完成项**：
-  - 阿满 v3 人物卡（一斜襟、一垂发、一袖签）已排定今天 **15:56**（配额重置后）自动触发生成，届时补交回执。
+## 四、文件路径
+- `E:\ComfyUI\`（安装根目录）
+- `E:\tianliang-assets\comfyui-bench\sdxl_aman_seed1.png`
+- `E:\tianliang-assets\comfyui-bench\sdxl_aman_sameseed_action.png`
+- `E:\tianliang-assets\comfyui-bench\sdxl_aman_consistency_2.png`
+- `E:\tianliang-assets\comfyui-bench\flux_aman_1.png`
+- `E:\tianliang-assets\comfyui-bench\flux_aman_2.png`
+- `E:\tianliang-assets\comfyui-bench\sdxl_results.json`
+- `E:\tianliang-assets\comfyui-bench\flux_results.json`
+- `E:\ai-daily\tasks\receipts\2026-12-18-comfyui-e-drive-benchmark.md`
+- **未完成项**：无
