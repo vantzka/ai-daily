@@ -1,0 +1,331 @@
+{
+  "episode": "EP01",
+  "source_palette_png": "tasks/ep01_assets_0cny/ep01_6phase_color_palette.png",
+  "extracted_at": "2026-12-19T03:12:00+08:00",
+  "phases": [
+    {
+      "phase": "01",
+      "name_en": "Dawn Kitchen",
+      "name_zh": "晨间灶房",
+      "shots": "S03-S09",
+      "lighting_anchor": "冷晨窗光 + 暖灶膛火光对撞",
+      "colors": [
+        {
+          "role": "shadow_dark",
+          "hex": "#3C3C24",
+          "rgb": [
+            60,
+            60,
+            36
+          ]
+        },
+        {
+          "role": "shadow_mid",
+          "hex": "#6C543C",
+          "rgb": [
+            108,
+            84,
+            60
+          ]
+        },
+        {
+          "role": "midtone",
+          "hex": "#9C846C",
+          "rgb": [
+            156,
+            132,
+            108
+          ]
+        },
+        {
+          "role": "highlight_warm",
+          "hex": "#E4B484",
+          "rgb": [
+            228,
+            180,
+            132
+          ]
+        },
+        {
+          "role": "key_light",
+          "hex": "#FCE4B4",
+          "rgb": [
+            252,
+            228,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "02",
+      "name_en": "Morning Fair",
+      "name_zh": "上午古庙庙会",
+      "shots": "S10-S21",
+      "lighting_anchor": "上午暖金斜阳 + 青白香烟薄雾",
+      "colors": [
+        {
+          "role": "shadow_dark",
+          "hex": "#3C3C3C",
+          "rgb": [
+            60,
+            60,
+            60
+          ]
+        },
+        {
+          "role": "shadow_mid",
+          "hex": "#6C6C54",
+          "rgb": [
+            108,
+            108,
+            84
+          ]
+        },
+        {
+          "role": "midtone",
+          "hex": "#B49C84",
+          "rgb": [
+            180,
+            156,
+            132
+          ]
+        },
+        {
+          "role": "highlight_warm",
+          "hex": "#E4CCB4",
+          "rgb": [
+            228,
+            204,
+            180
+          ]
+        },
+        {
+          "role": "key_light",
+          "hex": "#FCFCE4",
+          "rgb": [
+            252,
+            252,
+            228
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "03",
+      "name_en": "Old Locust Tree",
+      "name_zh": "午后老槐树下",
+      "shots": "S22-S37",
+      "lighting_anchor": "斑驳金叶树影 + 丁达尔体积光",
+      "colors": [
+        {
+          "role": "shadow_dark",
+          "hex": "#242424",
+          "rgb": [
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "role": "shadow_mid",
+          "hex": "#543C3C",
+          "rgb": [
+            84,
+            60,
+            60
+          ]
+        },
+        {
+          "role": "midtone",
+          "hex": "#846C54",
+          "rgb": [
+            132,
+            108,
+            84
+          ]
+        },
+        {
+          "role": "highlight_warm",
+          "hex": "#CCB49C",
+          "rgb": [
+            204,
+            180,
+            156
+          ]
+        },
+        {
+          "role": "key_light",
+          "hex": "#FCFCE4",
+          "rgb": [
+            252,
+            252,
+            228
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "04",
+      "name_en": "Dusk Return",
+      "name_zh": "黄昏返程",
+      "shots": "S38-S41",
+      "lighting_anchor": "逆光暖橙晚霞 + 乡间炊烟",
+      "colors": [
+        {
+          "role": "shadow_dark",
+          "hex": "#6C543C",
+          "rgb": [
+            108,
+            84,
+            60
+          ]
+        },
+        {
+          "role": "shadow_mid",
+          "hex": "#B48454",
+          "rgb": [
+            180,
+            132,
+            84
+          ]
+        },
+        {
+          "role": "midtone_accent",
+          "hex": "#E48454",
+          "rgb": [
+            228,
+            132,
+            84
+          ]
+        },
+        {
+          "role": "highlight_warm",
+          "hex": "#FCB46C",
+          "rgb": [
+            252,
+            180,
+            108
+          ]
+        },
+        {
+          "role": "key_light",
+          "hex": "#FCE484",
+          "rgb": [
+            252,
+            228,
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "05",
+      "name_en": "Oil-Lamp Table",
+      "name_zh": "入夜油灯饭桌审问",
+      "shots": "S42-S60",
+      "lighting_anchor": "明暗高反差暖油灯 + 窗外冷蓝夜色对撞",
+      "colors": [
+        {
+          "role": "shadow_dark",
+          "hex": "#3C2424",
+          "rgb": [
+            60,
+            36,
+            36
+          ]
+        },
+        {
+          "role": "shadow_mid",
+          "hex": "#6C543C",
+          "rgb": [
+            108,
+            84,
+            60
+          ]
+        },
+        {
+          "role": "midtone",
+          "hex": "#B48454",
+          "rgb": [
+            180,
+            132,
+            84
+          ]
+        },
+        {
+          "role": "highlight_warm",
+          "hex": "#E49C54",
+          "rgb": [
+            228,
+            156,
+            84
+          ]
+        },
+        {
+          "role": "key_light",
+          "hex": "#E4B484",
+          "rgb": [
+            228,
+            180,
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "06",
+      "name_en": "Moonlight Night",
+      "name_zh": "深夜月光接管",
+      "shots": "S61-S67",
+      "lighting_anchor": "吹灯后冷蓝月光接管 + 静谧银灰暗调",
+      "colors": [
+        {
+          "role": "shadow_dark",
+          "hex": "#242424",
+          "rgb": [
+            36,
+            36,
+            36
+          ]
+        },
+        {
+          "role": "shadow_mid",
+          "hex": "#545454",
+          "rgb": [
+            84,
+            84,
+            84
+          ]
+        },
+        {
+          "role": "midtone",
+          "hex": "#848484",
+          "rgb": [
+            132,
+            132,
+            132
+          ]
+        },
+        {
+          "role": "moon_accent",
+          "hex": "#9CB4B4",
+          "rgb": [
+            156,
+            180,
+            180
+          ]
+        },
+        {
+          "role": "key_light",
+          "hex": "#CCCCCC",
+          "rgb": [
+            204,
+            204,
+            204
+          ]
+        }
+      ]
+    }
+  ]
+}
