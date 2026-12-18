@@ -11,7 +11,7 @@
      - 阿满 v3 动作表：`E:\tianliang-assets\aman\aman_action_sheet_v3.png`
      - 红木签 v3 童年新签（「下下签」）：`E:\tianliang-assets\props\redwood_lot_new_childhood_v3.png`
      - 红木签 v3 成年旧签（「下下签」）：`E:\tianliang-assets\props\redwood_lot_old_adult_v3.png`
-  3. **试跑费用进度**：累计已调用 Seedream 5.5 共 10 次，估算总费用约 **¥3.25**（远低于 50 元试跑额度，本次对齐同步新增费用 **¥0.00**）。
+  3. **试跑费用进度（按已购 ¥19 / 约 210 张 1 个月资源包折算）**：累计已调用 Seedream 5.5 共 10 次（3 张初选母卡 + 5 张全套终稿 + 2 轮定向精修），仅消耗包内约 **10 张**额度（按资源包折合实际成本约 **¥0.90–¥1.50**，包内尚余约 **195–200 张**可用额度；本次对齐同步新增消耗 **0 张 / ¥0.00**）。
 - **是否触发人工拍板红线**：否
 - **文件路径**：
   - 本对齐回执：`E:\ai-daily\tasks\receipts\2026-12-18-seedream-50rmb-status-sync.md`
