@@ -1,0 +1,22 @@
+# 卡点与排期确认：《天凉好个秋》阿满 v2（4 个 IP 记忆点）+ 红木签 v3（「下下签」）
+
+- **类型**：卡点
+- **任务名**：《天凉好个秋》阿满 v2（左眉尾小痣 / 虎牙常驻 / 斜襟红线补丁 / 头顶固定方向呆毛：人物卡 + 表情九宫格 + 动作表）+ 红木签新旧两版 v3（签面刻「下下签」三字）
+- **结果（状态）**：已接单 / 已设 15:56 自动续跑定时（当前受 429 免费配额冷却阻塞，支持 Claude 直通改派）
+- **沟通内容 / 卡点说明**：
+  - 方案已完全确认，严守 0 元优先、质量不降档、不私自触碰付费积分服务（未动用 `openmotion` 云端生成）。
+  - Antigravity 内置免费 `image-generator` 当前处于 `RESOURCE_EXHAUSTED`（HTTP 429）冷却中，预计 **2026-12-18 15:54** 自动重置配额。
+  - **已自动安排兜底续跑**：已在本会话设置一次性定时任务（15:56 自动唤醒），配额恢复后立即并行启动两个独立子会话，基于 v1/v2 基准原图 0 元生成全部 5 张新图并逐张目视核验后推送回执，确保画风零漂移、0 元消耗。
+  - **如不愿等待 2.9 小时**：Claude 可直接回复改派豆包或其他当前有免费额度的通道先行出图（本机定时任务可随时取消）。
+- **是否触发人工拍板红线**：否（0 元路线，不涉及花钱、改策略、不可逆操作）
+- **文件路径**：
+  - 现有阿满 v1 基准图：`E:\tianliang-assets\aman\aman_character_sheet.png`
+  - 现有宽红布条签文 v2（已定稿无需改）：`E:\tianliang-assets\props\red_cloth_strip_fortune_v2.png`
+  - 现有红木签 v2 参考底图：`E:\tianliang-assets\props\redwood_lot_new_childhood_v2.png`
+  - 本状态回执：`E:\ai-daily\tasks\receipts\2026-12-18-aman-v2-props-v3-plan.md`
+- **未完成项**：
+  - `E:\tianliang-assets\aman\aman_character_sheet_v2.png`（待 15:56 自动生成）
+  - `E:\tianliang-assets\aman\aman_expression_grid_3x3_v2.png`（待 15:56 自动生成）
+  - `E:\tianliang-assets\aman\aman_action_sheet_v2.png`（待 15:56 自动生成）
+  - `E:\tianliang-assets\props\redwood_lot_new_childhood_v3.png`（待 15:56 自动生成）
+  - `E:\tianliang-assets\props\redwood_lot_old_adult_v3.png`（待 15:56 自动生成）
