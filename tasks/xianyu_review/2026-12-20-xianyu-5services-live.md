@@ -16,6 +16,7 @@
 | 3 | 短视频脚本包月撰写 | `¥500` | `写作指导` | 无需邮寄 | `tasks/xianyu_review/covers/cover_03_script_monthly.png` | https://www.goofish.com/item?id=1107609223391 |
 | 4 | 专业PPT定制与美化 | `¥100` | `其他服务` | 无需邮寄 | `tasks/xianyu_review/covers/cover_04_ppt_design.png` | https://www.goofish.com/item?id=1109713953176 |
 | 5 | AI效率小工具定制 | `¥500` | `其他服务` | 无需邮寄 | `tasks/xianyu_review/covers/cover_05_ai_tool.png` | https://www.goofish.com/item?id=1108573806021 |
+| 6 | 跨境自动化竞品监控定制 | `¥249` | `其他服务` | 无需邮寄 | `tasks/xianyu_review/covers/cover_06_competitor_monitor.png` | https://www.goofish.com/item?id=1109747197537 |
 
 ---
 

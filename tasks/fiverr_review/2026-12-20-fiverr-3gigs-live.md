@@ -15,6 +15,7 @@
 | 1 | AI Product Promo Videos | `Active` | **`US$15 / US$75 / US$220`** | https://www.fiverr.com/aman_ai_video/create-scroll-stopping-ai-product-promo-videos-for-social-media | http://www.fiverr.com/s/qbjp5Zp |
 | 2 | High-Retention Video Scripts | `Active` | **`US$40 / US$85 / US$110`** | https://www.fiverr.com/aman_ai_video/write-high-retention-short-form-video-scripts-for-tiktok-and-reels | http://www.fiverr.com/s/emdK8Z3 |
 | 3 | Modern PowerPoint Design | `Active` | **`US$15 / US$45 / US$100`** | https://www.fiverr.com/aman_ai_video/design-clean-modern-powerpoint-presentations-and-pitch-decks | http://www.fiverr.com/s/qbjp5m2 |
+| 4 | Cross-Border Automation & Competitor Monitoring | `Active` | **`US$35 / US$120 / US$300`** | https://www.fiverr.com/aman_ai_video/build-cross-border-automation-and-competitor-price-monitoring-tools | http://www.fiverr.com/s/bkeK5ok |
 
 ---
 
