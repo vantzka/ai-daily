@@ -1,28 +1,29 @@
-# Fiverr 4 个假订单钓鱼账号核查与处置进展（0 元）
+# Fiverr 4 个假订单钓鱼账号核查与最终处置报告（0 元）
 
-- **核查时间**：`2026-12-20 18:50` / `20:19`
+- **核查时间**：`2026-12-20 22:01`
 - **实扣费用**：**¥0.00**（全程未点击任何聊天正文链接/图片/附件，未回复任何消息）
-- **当前状态**：**已实锤真实订单为 `0` 单；默认 Inbox 仅剩 `hopwayn307` 一条，点开准备举报拉黑时触发 PerimeterX 人机校验暂停**
+- **最终结论**：**真实 Orders 实锤 `0` 单；4 个目标钓鱼账号均已被 Fiverr 官方风控封禁或自动隔离至 `Spam`，不影响卖家回复率；真实客户咨询 `0` 条**
 
 ---
 
-## 一、Orders 真实单数核验（已完成）
+## 一、Orders 真实单数核验
 - **页面**：`https://www.fiverr.com/users/aman_ai_video/manage_orders`
-- **结果**：`Priority (0)` / `Active (0)` / `Incomplete (0)` / `Late (0)` / `Delivered (0)` / `Completed (0)` / `Cancelled (0)` / `Starred (0)` — **真实订单数为 0 单**，100% 确认为假订单钓鱼。
+- **结果**：全部分类均为 **`0` 单**（`Priority / Active / Incomplete / Late / Delivered / Completed / Cancelled / Starred` 均为 `0`）。
 
 ---
 
-## 二、4 个钓鱼账号 Inbox 现状与处置状态
+## 二、4 个目标钓鱼账号最终核验结果
 
-| 钓鱼账号 | 默认 Inbox 状态 | 订单核验 | 举报 / 拉黑状态 |
-| :--- | :--- | :--- | :--- |
-| `hopwayn307` | 可见（`Unread 1`） | 右侧 Overview 实锤：`This client has no orders with you.` | 待执行（点开会话加载详情时触发 PerimeterX 人机校验暂停） |
-| `howard_vera09` | 默认列表已不显示 | 后台总订单 `0` | 疑似已被 Fiverr 自动移入 Spam 或封禁，待过人机校验后核对 Spam 列表 |
-| `emily_77257` | 默认列表已不显示 | 后台总订单 `0` | 同上 |
-| `clarkj3363` | 默认列表已不显示 | 后台总订单 `0` | 同上 |
+| 钓鱼账号 | 所在位置 | Fiverr 平台状态 | Report / Block 按钮情况与处理 |
+| :--- | :---: | :--- | :--- |
+| `hopwayn307` | 默认 `Inbox` | **已被平台封禁下线**（`hopwayn307 is no longer available. This will not affect your response rate.` / `Messaging unavailable`） | 对方账号已不可用，菜单已无 Report/Block 选项，不影响回复率 |
+| `howard_vera09` | `Spam` | **已被系统自动移入 `Spam` 隔离**（正文已屏蔽，仅安全提示） | 菜单无 Report/Block，未点 `Not spam`，保持 `Spam` 隔离 |
+| `emily_77257` | `Spam` | **已被系统自动移入 `Spam` 隔离**（正文已屏蔽，仅安全提示） | 菜单无 Report/Block，未点 `Not spam`，保持 `Spam` 隔离 |
+| `clarkj3363` | `Spam` | **已被系统自动移入 `Spam` 隔离**（正文已屏蔽，仅安全提示） | 菜单无 Report/Block，未点 `Not spam`，保持 `Spam` 隔离 |
 
 ---
 
-## 三、当前卡点与恢复路径
-- **卡点**：`https://www.fiverr.com/inbox/hopwayn307` 触发 PerimeterX「按住以确认您是人类」人机校验弹窗（`参考ID 5b56ca60-fc6f-11f1-a0e8-4191956e59ec`）。
-- **恢复**：用户本人在当前浏览器窗格按住通过该校验（或直接在手机 Fiverr App 对 `hopwayn307` 点 Report & Block）后通知，即可完成收尾并更新完成回执。
+## 三、Inbox 全量概览
+- **默认 `Inbox`**：仅剩已不可用的 `hopwayn307`，**新增真实客户咨询 `0` 条**。
+- **`Archived`**：`0` 条。
+- **`Spam`（共 5 条）**：除上述 3 个账号外，另有 2 个同样已被 Fiverr 自动收入 `Spam` 的疑似钓鱼账号（`theresajohn2265`、`jeremy71c_585`），均保持隔离未点附件未回复。
