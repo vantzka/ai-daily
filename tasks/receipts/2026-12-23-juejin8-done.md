@@ -1,66 +1,85 @@
-# 完成回执：精简看盘桌面图标与智能一键启动器
+# 完成回执：看盘页新增自选增删、异动横幅与今日复盘快照（接看盘页第 6 步）
+
+> 注：此前完成的桌面快捷方式任务回执已归档保留为 `tasks/receipts/2026-12-23-juejin8-shortcut-done.md`，本文件为「掘金接看盘页第 6 步」完成回执。
 
 - **类型**：回执
-- **任务名**：制作精简看盘自定义图标、防重复启动器与桌面快捷方式『精简看盘.lnk』并完成两次双击实测
+- **任务名**：为看盘页与本地接口新增自选可增删（上限8只持久化）、三规则异动横幅（含构造单测）与今日复盘快照落盘并完成 2 分钟实测
 - **结果（状态）**：已完成
-- **完成时间**：2026-12-23 11:24 (+08:00)
-- **实扣费用**：0 元（仅订阅行情、不开通交易、不绑卡、不下单；除桌面 `.lnk` 本身外零文件进 C 盘；Token 仅存本机 `D:\juejin-kanpan\.gm_token`，未进聊天/仓库/回执）
+- **完成时间**：2026-12-23 11:34 (+08:00)
+- **实扣费用**：0 元（仅订阅行情、不开通交易、不绑卡、不自动下单、未装 C 盘；Token 仅存本机 `D:\juejin-kanpan\.gm_token`，未写入聊天/仓库/回执）
 
-## 1. 桌面快捷方式实际路径与图标
+## 1. 自选可增删与重启持久化实测
 
-- **实际桌面目录**（`[Environment]::GetFolderPath('Desktop')`）：`C:\Users\Administrator\Desktop`
-- **快捷方式路径**：`C:\Users\Administrator\Desktop\精简看盘.lnk`
-- **快捷方式属性**：
-  - 目标：`C:\Windows\System32\wscript.exe //B //Nologo "D:\juejin-kanpan\launch_kanpan.vbs"`
-  - 工作目录：`D:\juejin-kanpan`
-  - 自定义图标：`D:\juejin-kanpan\kanpan_icon.ico,0`（自制 256/64/48/32 多尺寸 PNG-in-ICO：深海蓝圆角底 + 亮青边框 + 红绿三根 K 线蜡烛 + 右上角发光绿灯，非白纸/默认 bat 图标）
+- **实现位置**：
+  - 后端接口：`GET /watchlist`、`POST /watchlist/add`、`POST /watchlist/remove`（持久化写入 `D:\juejin-kanpan\watchlist.json`，上限 **8 只**防刷屏，新增前先调 `gm.api.get_instruments` + `history_n(1d, 60)` 实测校验，通过后自动重载采集子进程订阅新标的；移除后通过 `unsubscribe_previous=True` 停止订阅该标的）。
+  - 前端入口：顶部自选管理区（代码输入框 + `添加自选` 按钮 + `2/8` 计数）与每张卡右上角 `移除` 按钮。
+- **全流程实测记录**：
+  1. **错误代码大白话报错**：`POST /watchlist/add {"symbol": "BADCODE"}` → HTTP `400`，返回 `代码没认出来，照 SZSE.301382 这样填`（未写入配置、无假数据）。
+  2. **新增真实标的**：`POST /watchlist/add {"symbol": "SHSE.600000"}` → HTTP `200`，自动识别名称 **浦发银行**，自动订阅行情并拉齐 60 日日线：`price=10.68`、`bar_count=60`、`support=8.95`、`resistance=10.89`、`atr14=0.2314`、`stop_ref=10.2172`。
+  3. **重启服务持久化验证**：强杀服务与采集子进程并重启后，启动日志显示自动加载并订阅 `[COLLECTOR] 已持续订阅实时 Tick: SHSE.000001,SZSE.301382,SHSE.600000`，配置完整保留。
+  4. **移除并恢复默认两只**：`POST /watchlist/remove {"symbol": "SHSE.600000"}` → HTTP `200`（`已移除 SHSE.600000 并停止订阅`），`GET /health` 复核 `subscribed_symbols = ['SHSE.000001', 'SZSE.301382']`，已恢复默认两只。
 
-## 2. 启动器路径与防重复逻辑（全部在 `D:\juejin-kanpan\`）
+## 2. 异动横幅规则、真实判定与构造单测
 
-- **静默入口**：`D:\juejin-kanpan\launch_kanpan.vbs`（隐藏无黑窗拉起 PowerShell，不挡屏）
-- **核心启动器**：`D:\juejin-kanpan\launch_kanpan.ps1`
-  1. **防并发互斥锁**：通过系统命名互斥锁 `Global\JuejinKanpanLauncherMutex` 防止连续快速双击并发起两个服务。
-  2. **先探 `/health`**：直连 `http://127.0.0.1:18765/health`（强制 `Proxy = $null` 绕过系统代理，1.5s 超时）；若已通，直接调用 `explorer.exe http://127.0.0.1:18765/kanpan` 用默认浏览器打开，**绝不重复起服务**。
-  3. **按需后台拉起**：若未通且 `18765` 无监听进程，后台隐藏（`-WindowStyle Hidden`）启动 `D:\juejin-kanpan\venv\Scripts\python.exe D:\juejin-kanpan\juejin_quote_server.py --config D:\juejin-kanpan\watchlist.json`，日志输出至 `D:\juejin-kanpan\data\quote_server.log`。
-  4. **30 秒就绪等待与大白话兜底**：每秒轮询 `/health` 最长 30 秒，就绪即开浏览器；若 30 秒超时则记录错误至 `D:\juejin-kanpan\data\launcher.log` 并弹窗提示检查东财掘金量化终端是否已打开并登录。
+- **三条判定规则**（函数 `evaluate_anomalies`，满足任一条即在卡顶显示大白话异动横幅，都不满足不渲染、不占屏；只表状态、不编原因、不给买卖信号）：
+  1. `|涨跌幅| ≥ 3%`
+  2. `量比 ≥ 2`
+  3. `距支撑 ≤ 1%` 或 `距压力 ≤ 1%`
 
-## 3. 两次模拟双击实测结果与单监听进程证据
+### 当前两只标的真实行情判定（2026-12-23 `11:29` 实测）
+- **`SHSE.000001`（上证指数）**：`pct_change = -0.30%`、`volume_ratio = 0.90`、`dist_sup = +3.97%`、`dist_res = +9.46%` → **`has_anomaly = False`（无异动，不显示横幅）**
+- **`SZSE.301382`（蜂助手）**：`pct_change = -1.13%`、`volume_ratio = 0.47`、`dist_sup = +11.92%`、`dist_res = +37.38%` → **`has_anomaly = False`（无异动，不显示横幅）**
 
-1. **前置清场**：停止原服务与采集子进程，确认 `Get-NetTCPConnection -LocalPort 18765 -State Listen` 为 **`0`** 个监听进程。
-2. **第一次双击 `.lnk`**（`11:22:17`，通过 Windows `ShellExecuteEx` 直接启动 `C:\Users\Administrator\Desktop\精简看盘.lnk`）：
-   - 后台自动拉起服务，无黑窗弹出；
-   - 默认浏览器（Google Chrome）自动打开 `http://127.0.0.1:18765/kanpan`，页面顶部绿灯 `正常 · 掘金实时 (2只 · 新鲜)`；
-   - 监听检查：`CLICK1_LISTEN_COUNT=1 PIDS=45984`。
-3. **第二次双击 `.lnk`**（`11:22:45`，再次直接启动 `C:\Users\Administrator\Desktop\精简看盘.lnk`）：
-   - 启动器立刻探测到 `18765` 已就绪，直接用默认浏览器再开一页，**未起第二个服务**；
-   - 监听检查：`CLICK2_LISTEN_COUNT=1 PIDS=45984`（**仍为唯一 PID `45984`**）；
-   - `/health` 实时复核：`status=ok`、`bind=127.0.0.1:18765`、`subscribed=True`、`collector_alive=True`、`total_ticks=7`（随后持续增长至 `18+`）。
+### 构造数据单元测试（注：以下均为构造测试数据，非真实行情）
+| 用例 | 构造输入 (`pct` / `vr` / `dist_sup` / `dist_res`) | 命中规则 | 输出大白话文案 |
+| --- | --- | --- | --- |
+| 基线（静默） | `+0.5%` / `1.10` / `5.0%` / `8.0%` | `[]`（0 命中） | （不显示、不占屏） |
+| 规则 1：涨跌幅 | **`-3.45%`** / `1.10` / `5.0%` / `8.0%` | `['pct_change_3']` | `异动：今天涨跌已超3%（当前 -3.45%），先看是不是跟大盘/板块一起动，原因未核实不下结论` |
+| 规则 2：量比 | `+0.8%` / **`2.35`** / `5.0%` / `8.0%` | `['volume_ratio_2']` | `异动：今天成交明显放量（量比 2.35≥2），只代表交投变活跃，原因未核实不下结论` |
+| 规则 3a：近支撑 | `-0.5%` / `0.90` / **`0.82%`** / `9.0%` | `['key_level_1']` | `异动：价格靠近60日关键位（距支撑 +0.82%≤1%），先观察企稳或受阻，不抢跑、不下结论` |
+| 规则 3b：近压力 | `+1.2%` / `1.30` / `9.5%` / **`0.65%`** | `['key_level_1']` | `异动：价格靠近60日关键位（距压力 +0.65%≤1%），先观察企稳或受阻，不抢跑、不下结论` |
 
-### `D:\juejin-kanpan\data\launcher.log` 实测片段
-```text
-[2026-12-23 11:22:17] Launcher invoked.
-[2026-12-23 11:22:20] Health down and port 18765 not listening. Starting quote server in background...
-[2026-12-23 11:22:32] Service ready after 10s (status=starting). Opening browser.
-[2026-12-23 11:22:45] Launcher invoked.
-[2026-12-23 11:22:45] Health already reachable (status=starting). Opening browser directly.
+## 3. 今日复盘快照落盘与全文
+
+- **落盘路径**：`D:\juejin-kanpan\data\review-2026-12-23.md`（页面点击『存今日复盘』调用 `POST /review/save`，返回提示 `已存到本地，盘后对账用`）。
+- **同日重复存规则**：采用 **追加模式（append）**，同日重复点击时以 `---` 分隔追加带精确时间戳的新一节，保留历史记录不覆盖、不改口。
+
+### `D:\juejin-kanpan\data\review-2026-12-23.md` 全文
+```markdown
+# 今日复盘快照（2026-12-23）
+
+## 复盘快照 · 2026-12-23 11:29:41 (+08:00)
+
+> 仅记录客观盘面状态与参考位，不改口、不构成买卖建议。
+
+| 标的 | 名称 | 现价 | 涨跌幅 | 状态 | 量比 | 60日支撑 | 60日压力 | 止损参考 | 异动判定 |
+| --- | --- | ---: | ---: | --- | --- | ---: | ---: | --- | --- |
+| `SHSE.000001` | 上证指数 | `3592.2598` | `-0.30%` | 区间中部（距支撑 3.97% / 距压力 9.46%） | 0.90（量能正常） | `3455.036` | `3967.681` | `3515.6714（波动止损）` | 无异动 |
+| `SZSE.301382` | 蜂助手 | `25.36` | `-1.13%` | 区间中部（距支撑 11.92% / 距压力 37.38%） | 0.47（缩量） | `22.66` | `40.5` | `22.9158（波动止损）` | 无异动 |
 ```
 
-## 4. 两张实测截图路径
+## 4. 2 分钟连续实测、切换与断连验证
 
-1. **桌面『精简看盘』自定义图标**：`tasks/receipts/2026-12-23-juejin8-desktop.png`（左侧最下方，深海蓝圆角 K 线+绿灯自定义图标）
-2. **双击打开的 Chrome 看盘页**：`tasks/receipts/2026-12-23-juejin8-opened.png`（可见两次双击打开的两个 `精简看盘 · 掘金免费行情` 标签页、顶部绿灯 `正常 · 掘金实时` 与实时行情）
+- **实测时段说明**：`2026-12-23 11:29:57` ~ `11:32:03`（`125+` 秒，**跨越 `11:30` 午间休市**，如实记录）：
+  - 全程 `124` 次 `/quotes` 与 `/lines` 轮询 **`0` 错误**；
+  - 分时点数**无回退**（`backtracked = False`）：`11:30` 收早盘前上证由 `126 → 153` 点（`+27` 点，lag 中位 `0.014s`）、蜂助手由 `124 → 126` 点（`+2` 点，lag 中位 `1.655s`）；`11:30` 午休后无新帧，点数保持稳定，顶部新鲜度灯自然转为黄色延迟提示；
+  - 页面「分时 → 日K → 分时」切换 0 报错；
+  - 断连验证：停服后原页面自动转红灯并清空全部画线、量能、止损与异动区（DOM 实测 `svg=0`、`.vol-box=0`、`.stop-box=0`、`.anomaly-banner=0`，不显假数据）；现已重启服务保持在线。
 
-![桌面精简看盘自定义图标](./2026-12-23-juejin8-desktop.png)
-![双击快捷方式打开的精简看盘页](./2026-12-23-juejin8-opened.png)
+## 5. 正常态截图路径
 
-## 5. 文件路径
+- 仓库相对路径：`tasks/receipts/2026-12-23-juejin8-kanpan.png`
+- 截图内容：清晰展示顶部自选管理区（输入框 + `添加自选` + `2/8`）、右侧 `存今日复盘` 按钮、两张完整卡片（含每卡 `移除` 按钮、分时/日K 切换、量能条、ATR 双口径止损行与底部均线栏），无多余异动横幅占屏（因截图时刻为 `11:30:27` 已进入午休，顶部新鲜度灯自然显示黄色延迟提示）。
+
+![精简看盘页自选管理与复盘按钮正常态](./2026-12-23-juejin8-kanpan.png)
+
+## 6. 文件路径
 
 - 本完成回执：`E:\ai-daily\tasks\receipts\2026-12-23-juejin8-done.md`
 - 本轮接单回执：`E:\ai-daily\tasks\receipts\2026-12-23-juejin8-accept.md`
-- 两张实测截图：`E:\ai-daily\tasks\receipts\2026-12-23-juejin8-desktop.png`、`E:\ai-daily\tasks\receipts\2026-12-23-juejin8-opened.png`
-- 桌面快捷方式：`C:\Users\Administrator\Desktop\精简看盘.lnk`
-- D 盘启动器与图标：`D:\juejin-kanpan\launch_kanpan.ps1`、`D:\juejin-kanpan\launch_kanpan.vbs`、`D:\juejin-kanpan\kanpan_icon.ico`、`D:\juejin-kanpan\data\launcher.log`
+- 截图文件：`E:\ai-daily\tasks\receipts\2026-12-23-juejin8-kanpan.png`
+- 本地文件：`D:\juejin-kanpan\juejin_quote_server.py`、`D:\juejin-kanpan\kanpan.html`、`D:\juejin-kanpan\watchlist.json`、`D:\juejin-kanpan\data\review-2026-12-23.md`、`D:\juejin-kanpan\data\juejin8_step6_2min_report.json`
 
-## 6. 未完成项
+## 7. 未完成项
 
 - 无
