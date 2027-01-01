@@ -3,10 +3,10 @@
 - **类型**：回执
 - **任务名**：看盘保活看门狗 · 隧道链接自动更新
 - **结果（状态）**：已完成
-- **更新时间**：2027-01-01 10:51:09
-- **当前公开链接**：https://17a3c566a84fb4.app.lhr.life/kanpan
-- **原公开链接**：https://6018cbed35b97e.app.lhr.life/kanpan
-- **本次恢复耗时**：29.09 秒
+- **更新时间**：2027-01-01 11:01:10
+- **当前公开链接**：https://0965673f41503c.app.lhr.life/kanpan
+- **原公开链接**：https://17a3c566a84fb4.app.lhr.life/kanpan
+- **本次恢复耗时**：29.1 秒
 - **文件路径**：
   - `D:\juejin-kanpan\current_public_link.txt`
   - `tasks/receipts/2027-01-01-kanpan-link-update.md`
